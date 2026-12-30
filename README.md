@@ -17,8 +17,7 @@
 
 前往 [GitHub Releases](https://github.com/Qian7o7/MeowBox/releases) 下载最新版本：
 
-- **安装版（推荐）**：`MeowBox Setup 1.0.0.exe`
-- **便携版（免安装）**：`MeowBox 1.0.0.exe`
+- **Windows 安装版（x64）**：`MeowBox Setup 1.0.0.exe`
 
 > **提示**：由于目前为个人开源项目、尚未购买 Windows 代码签名证书，首次运行安装包时若 Windows SmartScreen 弹出「已保护你的电脑」，点击 **「更多信息」→「仍要运行」** 即可。所有公开发布的安装包均由 GitHub Actions 基于本仓库公开源码自动构建，并附带 `SHA256SUMS.txt` 校验值。
 
