@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #111113;
+  --color-chrome: #18181b;
+  --color-surface: #202024;
+  --color-surface-hover: #27272c;
+  --color-border-subtle: #2a2a30;
+  --color-border-strong: #3a3a42;
+  --color-text-primary: #f0f0f2;
+  --color-text-secondary: #9898a3;
+  --color-text-muted: #6c6c77;
+  --color-accent: #6e7bf2;
+  --color-accent-hover: #828ef5;
+}
+
+:root {
+  --ui-font-size: 13px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #111113;
+  color: #f0f0f2;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+  font-size: var(--ui-font-size);
+}
+
+/* Proportional UI font-size scaling driven by Settings -> 界面字体大小 */
+.text-\[10px\] {
+  font-size: calc(var(--ui-font-size, 13px) * 0.77);
+}
+.text-\[11px\] {
+  font-size: calc(var(--ui-font-size, 13px) * 0.85);
+}
+.text-\[12px\] {
+  font-size: calc(var(--ui-font-size, 13px) * 0.925);
+}
+.text-\[13px\] {
+  font-size: var(--ui-font-size, 13px);
+}
+.text-\[14px\] {
+  font-size: calc(var(--ui-font-size, 13px) * 1.08);
+}
+.text-\[15px\] {
+  font-size: calc(var(--ui-font-size, 13px) * 1.15);
+}
+
+/* Frameless Electron drag region helpers */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Sleek dark scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2f2f37;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #43434e;
+}
+
+/* Subtle dot grid for infinite canvas */
+.canvas-grid-dots {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+}
+
+/* Checkerboard background for transparent PNG preview in lightbox */
+.checkerboard-dark {
+  background-color: #16161a;
+  background-image:
+    linear-gradient(45deg, #1d1d22 25%, transparent 25%),
+    linear-gradient(-45deg, #1d1d22 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1d1d22 75%),
+    linear-gradient(-45deg, transparent 75%, #1d1d22 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+/* Custom thin range slider */
+input[type='range'].meowbox-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #2e2e35;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type='range'].meowbox-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #e4e4e8;
+  border: 2px solid #18181b;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+input[type='range'].meowbox-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #ffffff;
+}

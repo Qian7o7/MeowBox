@@ -1,0 +1,3 @@
+# 中国大陆网络环境可将此文件复制为 .npmrc 以加速 Electron 下载
+electron_mirror=https://npmmirror.com/mirrors/electron/
+electron_custom_dir={{ version }}
