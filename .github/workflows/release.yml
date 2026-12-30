@@ -27,15 +27,17 @@ jobs:
       - name: Type check (strict)
         run: npx tsc --noEmit --noUnusedLocals --noUnusedParameters
 
-      - name: Build Windows executables
+      - name: Build Windows installer (NSIS only)
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
-        run: npm run build:win
+        run: |
+          npm run build
+          npx electron-builder --win nsis --publish never
 
       - name: Generate SHA-256 checksums
         shell: pwsh
         run: |
-          Get-ChildItem "release\MeowBox*.exe" | Sort-Object Name | ForEach-Object {
+          Get-ChildItem "release\MeowBox Setup*.exe" | Sort-Object Name | ForEach-Object {
             $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash
             "$hash  $($_.Name)"
           } | Set-Content -Path "release\SHA256SUMS.txt" -Encoding UTF8
@@ -44,8 +46,9 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          name: MeowBox ${{ github.ref_name }}
           generate_release_notes: true
           files: |
-            release/MeowBox *.exe
+            release/MeowBox Setup *.exe
             release/MeowBox Setup *.exe.blockmap
             release/SHA256SUMS.txt
